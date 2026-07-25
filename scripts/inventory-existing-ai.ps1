@@ -19,7 +19,12 @@ function Child-Directory-Names([string]$Path) {
 
 $wslDistros = @()
 if (Get-Command wsl.exe -ErrorAction SilentlyContinue) {
-    try { $wslDistros = @(& wsl.exe --list --quiet 2>$null | ForEach-Object { $_.Trim() } | Where-Object { $_ }) } catch {}
+    try {
+        $rawWslDistros = @(& wsl.exe --list --quiet 2>$null)
+        if ($LASTEXITCODE -eq 0) {
+            $wslDistros = @($rawWslDistros | ForEach-Object { ($_ -replace "`0", "").Trim() } | Where-Object { $_ })
+        }
+    } catch {}
 }
 
 $report = [ordered]@{
@@ -59,3 +64,4 @@ if ($WriteReport) {
     New-Item -ItemType Directory -Force -Path $reportDir | Out-Null
     Set-Content (Join-Path $reportDir "EXISTING_AI_INVENTORY.json") $json -Encoding UTF8
 }
+exit 0

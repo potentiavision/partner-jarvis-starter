@@ -25,8 +25,11 @@ if (-not $wsl) {
     exit 0
 }
 
-$distros = (& wsl.exe --list --quiet 2>$null) -join "`n"
-if ($distros -notmatch "Ubuntu") {
+$rawDistros = @(& wsl.exe --list --quiet 2>$null)
+$wslListExit = $LASTEXITCODE
+$distros = @($rawDistros | ForEach-Object { ($_ -replace "`0", "").Trim() } | Where-Object { $_ })
+$ubuntuDistro = $distros | Where-Object { $_ -eq "Ubuntu" -or $_ -like "Ubuntu-*" } | Select-Object -First 1
+if ($wslListExit -ne 0 -or -not $ubuntuDistro) {
     Write-Host "Ubuntu WSL distribution was not found." -ForegroundColor Yellow
     if ($Apply -and $InstallWsl) {
         & wsl.exe --install -d Ubuntu
@@ -37,7 +40,7 @@ if ($distros -notmatch "Ubuntu") {
     exit 0
 }
 
-$wslRoot = (& wsl.exe -d Ubuntu -- wslpath -a "$Root").Trim()
+$wslRoot = (& wsl.exe -d $ubuntuDistro -- wslpath -a "$Root").Trim()
 if ([string]::IsNullOrWhiteSpace($wslRoot)) { throw "Could not resolve repository path inside WSL." }
 
 $args = @("--dry-run")
@@ -48,7 +51,7 @@ $command = "cd '$wslRoot' && bash scripts/bootstrap-wsl.sh $argLine"
 
 Write-Host "`nWSL repository: $wslRoot"
 Write-Host "Running bootstrap mode: $argLine"
-& wsl.exe -d Ubuntu -- bash -lc $command
+& wsl.exe -d $ubuntuDistro -- bash -lc $command
 if ($LASTEXITCODE -ne 0) { throw "WSL bootstrap failed with exit code $LASTEXITCODE." }
 
 if (-not $Apply) {
