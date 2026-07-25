@@ -25,14 +25,17 @@ if (-not $wsl) {
     exit 0
 }
 
-$rawDistros = @(& wsl.exe --list --quiet 2>$null)
+# Route native stderr through cmd.exe so Windows PowerShell 5.1 does not convert
+# "WSL is not installed" into a terminating NativeCommandError under Stop mode.
+$rawDistros = @(& cmd.exe /d /c "wsl.exe --list --quiet 2>nul")
 $wslListExit = $LASTEXITCODE
 $distros = @($rawDistros | ForEach-Object { ($_ -replace "`0", "").Trim() } | Where-Object { $_ })
 $ubuntuDistro = $distros | Where-Object { $_ -eq "Ubuntu" -or $_ -like "Ubuntu-*" } | Select-Object -First 1
 if ($wslListExit -ne 0 -or -not $ubuntuDistro) {
     Write-Host "Ubuntu WSL distribution was not found." -ForegroundColor Yellow
     if ($Apply -and $InstallWsl) {
-        & wsl.exe --install -d Ubuntu
+        & cmd.exe /d /c "wsl.exe --install -d Ubuntu"
+        if ($LASTEXITCODE -ne 0) { throw "Windows did not complete the WSL/Ubuntu installation command." }
         Write-Host "Complete Ubuntu's first-launch user setup, then rerun this script."
         exit 0
     }

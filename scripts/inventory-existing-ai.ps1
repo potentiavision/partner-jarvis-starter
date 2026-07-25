@@ -20,7 +20,7 @@ function Child-Directory-Names([string]$Path) {
 $wslDistros = @()
 if (Get-Command wsl.exe -ErrorAction SilentlyContinue) {
     try {
-        $rawWslDistros = @(& wsl.exe --list --quiet 2>$null)
+        $rawWslDistros = @(& cmd.exe /d /c "wsl.exe --list --quiet 2>nul")
         if ($LASTEXITCODE -eq 0) {
             $wslDistros = @($rawWslDistros | ForEach-Object { ($_ -replace "`0", "").Trim() } | Where-Object { $_ })
         }
