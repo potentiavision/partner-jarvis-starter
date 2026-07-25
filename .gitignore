@@ -1,0 +1,11 @@
+config/operator_profile.json
+.env
+.env.*
+secrets/
+credentials/
+*.pem
+*.key
+*.p12
+*.pfx
+state/reports/*.json
+!state/reports/.gitkeep

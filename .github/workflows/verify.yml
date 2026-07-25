@@ -1,0 +1,32 @@
+name: Verify starter
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python scripts/verify-source.py
+
+  windows-setup:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Dry run
+        shell: powershell
+        run: .\setup-partner-jarvis.ps1 -DryRun
+      - name: Non-interactive setup
+        shell: powershell
+        run: .\setup-partner-jarvis.ps1 -NonInteractive
+      - name: Verify generated setup
+        shell: powershell
+        run: .\scripts\verify-setup.ps1
