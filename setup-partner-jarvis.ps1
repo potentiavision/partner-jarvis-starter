@@ -57,6 +57,7 @@ if (-not (Test-Path $profilePath)) {
 }
 
 Write-Step "Initialize continuity"
+$timestamp = Get-Date -Format "yyyy-MM-dd HH:mm:ss K"
 $stateFiles = @{
     "state/SESSION_STATE.md" = @"
 # Session State
@@ -68,7 +69,7 @@ $stateFiles = @{
 - Last verified: $(Get-Date -Format "yyyy-MM-dd HH:mm:ss K")
 "@
     "state/DECISIONS.md" = "# Decisions`n`nDurable architectural and operating decisions only.`n"
-    "state/ACTION_LOG.md" = "# Action Log`n`n- $(Get-Date -Format "yyyy-MM-dd HH:mm:ss K") — Local starter initialized; no external actions performed.`n"
+    "state/ACTION_LOG.md" = "# Action Log`n`n- $timestamp - Local starter initialized; no external actions performed.`n"
 }
 foreach ($item in $stateFiles.GetEnumerator()) {
     $path = Join-Path $Root $item.Key
