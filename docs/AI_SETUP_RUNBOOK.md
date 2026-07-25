@@ -49,25 +49,44 @@ Read `state/reports/EXISTING_AI_INVENTORY.json`. Use it only to determine what i
 
 If Git or Python is absent, explain official installation or GitHub ZIP alternatives and obtain approval before installing anything.
 
-## Step 2 — Enable WSL2 Ubuntu
+## Step 2 — Start Pi without a planned restart
 
-After exact approval, run PowerShell as Administrator:
+The partner already has a supported Node/npm runtime, so preview the native path:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\setup-native-pi.ps1
+```
+
+After exact approval:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\setup-native-pi.ps1 -Apply
+```
+
+This adds Pi, generic operator instructions, blank state, heartbeat, and verification without enabling WSL, changing Windows features, or planning a restart. Start it with:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\start-native-operator.ps1
+```
+
+## Step 3 — Add WSL2 Ubuntu only when convenient
+
+Run `wsl --status` and `wsl --version` first. If Windows already has WSL2 enabled and only Ubuntu is missing, installing the Ubuntu distribution may complete without a restart. After exact approval, run PowerShell as Administrator:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\setup-full-operator.ps1 -Apply -InstallWsl
 ```
 
-Restart Windows if requested. Launch Ubuntu once and let the partner choose their own Linux username/password. Never choose or record the password for them.
+If Windows explicitly reports that a restart is required, do not bypass the pending security/kernel restart. Keep using native Pi and schedule the restart safely. Afterward, launch Ubuntu once and let the partner choose their own Linux username/password.
 
-## Step 3 — Install Pi base stack
-
-Preview again, then after approval:
+Then preview and apply the WSL base stack:
 
 ```powershell
+powershell -ExecutionPolicy Bypass -File .\setup-full-operator.ps1
 powershell -ExecutionPolicy Bypass -File .\setup-full-operator.ps1 -Apply
 ```
 
-This installs required WSL packages, Node, and pinned Pi. It does not authenticate providers or install Focusa.
+This installs required WSL packages and pinned Pi. It does not authenticate providers or install Focusa.
 
 ## Step 4 — Decide Focusa licensing
 

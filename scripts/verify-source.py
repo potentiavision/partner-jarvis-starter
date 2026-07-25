@@ -10,8 +10,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 REQUIRED = [
     "README.md", "AGENTS.md", "CLAUDE.md", "LICENSE",
-    "setup-partner-jarvis.ps1", "setup-full-operator.ps1",
-    "scripts/bootstrap-wsl.sh", "scripts/start-operator.sh",
+    "setup-partner-jarvis.ps1", "setup-full-operator.ps1", "setup-native-pi.ps1",
+    "scripts/bootstrap-wsl.sh", "scripts/start-operator.sh", "scripts/start-native-operator.ps1",
     "scripts/initialize-state.py", "scripts/operator_heartbeat.py",
     "scripts/inventory-existing-ai.ps1", "scripts/verify-setup.ps1", "scripts/verify-full-stack.py",
     "config/operator_profile.template.json", "config/stack-manifest.json",

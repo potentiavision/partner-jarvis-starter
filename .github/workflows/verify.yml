@@ -36,6 +36,9 @@ jobs:
       - name: Read-only existing AI inventory
         shell: powershell
         run: .\scripts\inventory-existing-ai.ps1 -WriteReport
+      - name: Native Pi no-restart preview
+        shell: powershell
+        run: .\setup-native-pi.ps1
       - name: Full operator setup preview
         shell: powershell
         run: .\setup-full-operator.ps1

@@ -12,11 +12,18 @@ Send their existing local AI this repository URL:
 
 Then paste the master prompt in [docs/AI_SETUP_RUNBOOK.md](docs/AI_SETUP_RUNBOOK.md). The AI should explain each machine-changing step and request approval before executing it.
 
-## Recommended architecture for an HP Windows laptop
+## Recommended rollout for an HP Windows laptop
 
-Use **WSL2 Ubuntu**. Pi runs through Node.js and Focusa currently has Unix-oriented source/runtime surfaces with no verified native-Windows release. WSL2 gives the closest safe parity with the tested operator architecture.
+Start with **native Windows Pi** when avoiding interruption matters. It installs the operator harness, guardrails, state, heartbeat, and verification without enabling Windows features or planning a restart:
 
-## Human quick start
+```powershell
+powershell -ExecutionPolicy Bypass -File .\setup-native-pi.ps1
+powershell -ExecutionPolicy Bypass -File .\setup-native-pi.ps1 -Apply
+```
+
+Use **WSL2 Ubuntu later** for the closest Focusa parity. Focusa currently has Unix-oriented source/runtime surfaces with no verified native-Windows release. If Windows reports a pending restart while enabling WSL2, do not bypass it; continue with native Pi and schedule the restart safely.
+
+## Full WSL2 quick start
 
 ```powershell
 git clone https://github.com/potentiavision/partner-jarvis-starter.git
@@ -42,7 +49,13 @@ Read [docs/FOCUSA_LICENSE_AND_SETUP.md](docs/FOCUSA_LICENSE_AND_SETUP.md) first.
 
 ## Start the operator
 
-From Ubuntu/WSL inside this repository:
+Native Windows:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\start-native-operator.ps1
+```
+
+Ubuntu/WSL full path:
 
 ```bash
 ./scripts/start-operator.sh
