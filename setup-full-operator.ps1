@@ -13,6 +13,9 @@ Write-Host "Partner Full Operator Setup" -ForegroundColor Green
 Write-Host "Architecture: Windows host + WSL2 Ubuntu + Pi + optional Focusa evaluation"
 Write-Host "This script never copies Joshua data, authenticates accounts, or enables outbound actions."
 
+Write-Host "`nInspecting existing AI tools without reading credentials or file contents..."
+& (Join-Path $Root "scripts/inventory-existing-ai.ps1") -WriteReport | Write-Output
+
 $wsl = Get-Command wsl.exe -ErrorAction SilentlyContinue
 if (-not $wsl) {
     Write-Host "wsl.exe is unavailable on this Windows installation." -ForegroundColor Yellow

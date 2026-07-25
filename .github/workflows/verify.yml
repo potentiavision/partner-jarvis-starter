@@ -33,6 +33,9 @@ jobs:
       - name: Legacy profile setup dry run
         shell: powershell
         run: .\setup-partner-jarvis.ps1 -DryRun
+      - name: Read-only existing AI inventory
+        shell: powershell
+        run: .\scripts\inventory-existing-ai.ps1 -WriteReport
       - name: Full operator setup preview
         shell: powershell
         run: .\setup-full-operator.ps1

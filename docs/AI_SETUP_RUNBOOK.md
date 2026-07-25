@@ -31,16 +31,21 @@ Setup is complete only when all applicable items pass:
 13. No secrets or Joshua-specific data appear in tracked files.
 14. External and autonomous authority remain disabled.
 
-## Step 1 — Inspect and preview
+## Step 1 — Inventory, preserve, and preview
+
+The partner may already have Claude, official Anthropic skills, plugins, connectors, or browser integration. Preserve them. Do not reinstall, replace, or delete working components merely to make the setup look uniform.
 
 In Windows PowerShell:
 
 ```powershell
 git clone https://github.com/potentiavision/partner-jarvis-starter.git
 cd partner-jarvis-starter
+powershell -ExecutionPolicy Bypass -File .\scripts\inventory-existing-ai.ps1 -WriteReport
 python scripts\verify-source.py
 powershell -ExecutionPolicy Bypass -File .\setup-full-operator.ps1
 ```
+
+Read `state/reports/EXISTING_AI_INVENTORY.json`. Use it only to determine what is missing. It records command availability and skill/plugin names without reading credentials or file contents.
 
 If Git or Python is absent, explain official installation or GitHub ZIP alternatives and obtain approval before installing anything.
 
@@ -107,7 +112,7 @@ Start the operator from Ubuntu:
 
 Inside Pi, use its `/login` flow for the partner's chosen provider. The partner enters credentials themselves. Do not put keys in repository files, prompts, logs, or screenshots.
 
-Claude Code may remain installed as a separate interface, but Pi is the primary harness for parity. Both should read repository instructions.
+Preserve the partner's existing Claude Code/Desktop configuration, official Anthropic skills, plugins, connectors, and browser integration. Pi becomes the primary operator harness for parity while Claude remains available. Both should read repository instructions; neither should overwrite the other's authentication or installed capabilities.
 
 ## Step 7 — Prove hydration and continuity
 

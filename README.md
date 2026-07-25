@@ -60,6 +60,7 @@ On first Pi use, authenticate with the **partner's own** provider account throug
 - Blank partner identity and active-goal templates
 - Source-of-truth policy, canonical system map, and capability matrix
 - Local read-only operator heartbeat
+- Read-only inventory that preserves existing Claude skills, plugins, connectors, and browser integration
 - Full-stack verification and GitHub Windows CI
 - Idempotent setup and crash-safe startup route
 

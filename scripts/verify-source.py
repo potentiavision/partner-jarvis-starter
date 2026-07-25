@@ -13,7 +13,7 @@ REQUIRED = [
     "setup-partner-jarvis.ps1", "setup-full-operator.ps1",
     "scripts/bootstrap-wsl.sh", "scripts/start-operator.sh",
     "scripts/initialize-state.py", "scripts/operator_heartbeat.py",
-    "scripts/verify-setup.ps1", "scripts/verify-full-stack.py",
+    "scripts/inventory-existing-ai.ps1", "scripts/verify-setup.ps1", "scripts/verify-full-stack.py",
     "config/operator_profile.template.json", "config/stack-manifest.json",
     "docs/AI_SETUP_RUNBOOK.md", "docs/FULL_STACK_ARCHITECTURE.md",
     "docs/PARITY_MATRIX.md", "docs/FOCUSA_LICENSE_AND_SETUP.md",
