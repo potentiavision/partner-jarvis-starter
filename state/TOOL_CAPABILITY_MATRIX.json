@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "capabilities": [
+    {"name": "Pi operator harness", "status": "install_pending", "authority": "local_interactive"},
+    {"name": "Focusa continuity", "status": "install_pending", "authority": "local_state"},
+    {"name": "Local file drafting", "status": "enabled", "authority": "draft_only"},
+    {"name": "Operator heartbeat", "status": "local_manual", "authority": "observe"},
+    {"name": "External messaging", "status": "disabled", "authority": "explicit_approval_required"},
+    {"name": "Credentials and accounts", "status": "unconfigured", "authority": "explicit_approval_required"},
+    {"name": "Production and deployment", "status": "disabled", "authority": "explicit_approval_required"},
+    {"name": "Autonomous work loop", "status": "disabled", "authority": "operator_enable_required"}
+  ]
+}

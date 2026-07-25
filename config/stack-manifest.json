@@ -1,0 +1,35 @@
+{
+  "schema_version": "2.0",
+  "architecture": "windows_host_wsl2_ubuntu_operator",
+  "components": {
+    "node": {
+      "minimum_version": "22.19.0",
+      "install_channel": "nvm"
+    },
+    "pi": {
+      "package": "@earendil-works/pi-coding-agent",
+      "version": "0.82.0",
+      "license": "MIT"
+    },
+    "focusa": {
+      "repository": "https://github.com/Startempire-Wire/focusa.git",
+      "tag": "v0.9.121-dev",
+      "license": "runtime_evaluation_terms_apply_commercial_license_required",
+      "daemon_url": "http://127.0.0.1:8787",
+      "commercial_use_default": false
+    },
+    "python": {
+      "minimum_version": "3.10"
+    }
+  },
+  "default_authority": {
+    "observe": true,
+    "local_drafts": true,
+    "external_actions": false,
+    "credentialed_actions": false,
+    "destructive_actions": false,
+    "production_actions": false,
+    "autonomous_work_loop": false
+  },
+  "private_data_policy": "partner_owned_only"
+}

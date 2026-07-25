@@ -1,71 +1,94 @@
-# Partner Jarvis Starter
+# Partner Jarvis Full-Stack Starter
 
-A safe, low-touch starter repository for running Claude Code as a local business operator on Windows.
+A sanitized template of a local operator stack: **Pi + optional Focusa + Claude/provider access + skills + guardrails + continuity + heartbeat + verification**.
 
-This is **not a copy of Joshua's private Jarvis data**. It provides the reusable structure: guardrails, onboarding, skills, continuity, approval gates, and verification.
+It contains architecture, not Joshua's private system state. It includes no client records, credentials, sessions, cookies, provider tokens, personal memory, or production access.
 
-## The easiest setup
+## What the partner needs to do
 
-1. Install [Git](https://git-scm.com/download/win) and [Claude Code](https://docs.anthropic.com/en/docs/claude-code) if they are not already installed.
-2. Open PowerShell.
-3. Clone this repository and enter it:
+Send their existing local AI this repository URL:
 
-```powershell
-git clone https://github.com/potentiavision/partner-jarvis-starter.git partner-jarvis
-cd partner-jarvis
-```
+**https://github.com/potentiavision/partner-jarvis-starter**
 
-4. Run:
+Then paste the master prompt in [docs/AI_SETUP_RUNBOOK.md](docs/AI_SETUP_RUNBOOK.md). The AI should explain each machine-changing step and request approval before executing it.
 
-```powershell
-powershell -ExecutionPolicy Bypass -File .\setup-partner-jarvis.ps1
-```
+## Recommended architecture for an HP Windows laptop
 
-5. Start Claude from this folder:
+Use **WSL2 Ubuntu**. Pi runs through Node.js and Focusa currently has Unix-oriented source/runtime surfaces with no verified native-Windows release. WSL2 gives the closest safe parity with the tested operator architecture.
+
+## Human quick start
 
 ```powershell
-claude
+git clone https://github.com/potentiavision/partner-jarvis-starter.git
+cd partner-jarvis-starter
+powershell -ExecutionPolicy Bypass -File .\setup-full-operator.ps1
 ```
 
-6. Tell Claude: `Read CLAUDE.md, then run the project-bootstrap skill and tell me what you need from me.`
-
-## One-message handoff to Claude
-
-After this repository is public, the partner can paste this into Claude:
-
-> Help me set up my local business operator from this repository: `https://github.com/potentiavision/partner-jarvis-starter`. Clone it into my user folder, read `README.md`, `CLAUDE.md`, and `docs/AI_SETUP_RUNBOOK.md`, run `setup-partner-jarvis.ps1`, and stop for my approval before installing software, changing system settings, using credentials, sending messages, publishing, spending money, deleting files, or touching production.
-
-## What setup creates
-
-- `config/operator_profile.json` — local identity and business context
-- `state/SESSION_STATE.md` — current goal, focus, blockers, and next action
-- `state/DECISIONS.md` — durable decision log
-- `state/ACTION_LOG.md` — auditable action history
-- `.claude/skills/` — safe operator, continuity, and setup skills
-- `state/reports/SETUP_REPORT.json` — machine-readable verification report
-
-## Safety defaults
-
-Claude may read, analyze, draft, organize, and make reversible local edits in this repository. It must ask before:
-
-- sending messages or publishing content
-- using or changing credentials
-- spending money or making purchases
-- deleting or overwriting important data
-- changing production systems
-- installing software or changing machine-wide settings
-- accessing client data that was not intentionally added
-
-Secrets, client exports, and private data must never be committed.
-
-## Verify or repair
+That first command is a preview. After reviewing the changes:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\scripts\verify-setup.ps1
+powershell -ExecutionPolicy Bypass -File .\setup-full-operator.ps1 -Apply -InstallWsl
 ```
 
-The setup is idempotent: rerun it to repair missing generated files without overwriting an existing operator profile.
+Restart if Windows requests it. Complete Ubuntu's first-launch username/password setup. Then preview the WSL bootstrap again and apply it.
 
-## Current scope
+Focusa is optional and license-gated:
 
-Version 1 establishes a reliable local foundation. It intentionally does not include autonomous email, social posting, banking, production access, or broad outbound actions.
+```powershell
+powershell -ExecutionPolicy Bypass -File .\setup-full-operator.ps1 -Apply -IncludeFocusaEvaluation
+```
+
+Read [docs/FOCUSA_LICENSE_AND_SETUP.md](docs/FOCUSA_LICENSE_AND_SETUP.md) first. The current runtime warns that evaluation is not licensed for commercial use.
+
+## Start the operator
+
+From Ubuntu/WSL inside this repository:
+
+```bash
+./scripts/start-operator.sh
+```
+
+On first Pi use, authenticate with the **partner's own** provider account through Pi's login flow. Never provide Joshua's credentials.
+
+## Included layers
+
+- Pi coding-agent harness pinned in `config/stack-manifest.json`
+- Optional pinned Focusa source build and Pi bridge
+- Generic global and project agent instructions
+- Context hydration and anti-cross-project guardrails
+- Safe-operator, continuity, bootstrap, and heartbeat skills
+- Blank partner identity and active-goal templates
+- Source-of-truth policy, canonical system map, and capability matrix
+- Local read-only operator heartbeat
+- Full-stack verification and GitHub Windows CI
+- Idempotent setup and crash-safe startup route
+
+See [docs/PARITY_MATRIX.md](docs/PARITY_MATRIX.md) for what is included, replaced, optional, or deliberately excluded.
+
+## Security defaults
+
+Allowed by default: read, analyze, plan, draft, reversible repository-local edits, tests, continuity updates.
+
+Exact approval required: installation, credentials, external messages, publishing, spending, deletion, deployment, production, customer accounts, or autonomous work-loop activation.
+
+## Verification
+
+Source-only:
+
+```bash
+python3 scripts/verify-source.py
+python3 scripts/verify-full-stack.py --source-only
+```
+
+Initialized WSL runtime:
+
+```bash
+python3 scripts/verify-full-stack.py --require-focusa
+python3 scripts/operator_heartbeat.py
+focusa status --json
+pi --version
+```
+
+## Privacy promise
+
+This repository does not clone Joshua's Jarvis. It recreates reusable operating patterns with empty, partner-owned state. Every identity, goal, workflow, account, credential, and business fact must come directly from the partner.

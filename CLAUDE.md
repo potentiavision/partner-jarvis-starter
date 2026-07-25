@@ -8,11 +8,12 @@ Help the operator run day-to-day business work reliably by understanding context
 
 At the start of every session:
 
-1. Read `config/operator_profile.json` if it exists. Otherwise ask the operator to run `setup-partner-jarvis.ps1`.
-2. Read `state/SESSION_STATE.md`, `state/DECISIONS.md`, and the latest relevant report.
-3. Restate the active goal, current focus, blocker, and next action in at most five lines.
-4. Verify the target project/folder before editing.
-5. Inspect existing files and systems before proposing anything new.
+1. Read `config/operator_profile.json` if it exists. Otherwise ask the operator to run onboarding.
+2. Read `state/ACTIVE_GOAL.json`, `state/SOURCE_OF_TRUTH_POLICY.json`, `state/SYSTEM_MAP.json`, and `state/TOOL_CAPABILITY_MATRIX.json`.
+3. Read `state/SESSION_STATE.md`, `state/DECISIONS.md`, and the latest heartbeat/relevant report.
+4. Verify the target project/folder and resume the canonical Focusa Workpoint when available.
+5. Restate the identity, active goal, current focus, blocker, and next action in at most six lines.
+6. Inspect existing rails and files before proposing anything new.
 
 Missing or unreadable context blocks generation, builds, designs, and external actions. Repair context or ask the operator first.
 
@@ -85,3 +86,5 @@ Use the matching skill in `.claude/skills/`:
 - `safe-operator` for any action with external, credential, financial, destructive, or production implications.
 - `session-continuity` at session start/end and before switching projects.
 - `project-bootstrap` for initial onboarding and setup verification.
+- `context-hydration` before generation/build/design or project switches.
+- `operator-heartbeat` to refresh local awareness without external execution.

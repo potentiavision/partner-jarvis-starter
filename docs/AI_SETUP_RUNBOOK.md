@@ -1,111 +1,168 @@
-# AI Setup Runbook
+# AI Setup Runbook — Full Local Operator
 
-This file tells the partner's local Claude exactly how to establish and verify the starter without accessing Joshua's systems.
+## Master prompt to paste into the partner's current AI
+
+> Build my complete local operator setup from this repository:
+>
+> https://github.com/potentiavision/partner-jarvis-starter
+>
+> Read `README.md`, `AGENTS.md`, `CLAUDE.md`, `docs/FULL_STACK_ARCHITECTURE.md`, `docs/PARITY_MATRIX.md`, `docs/FOCUSA_LICENSE_AND_SETUP.md`, and this runbook completely before acting.
+>
+> Guide me through Windows + WSL2 Ubuntu + Pi + optional Focusa setup. Start with dry runs. Explain every machine-changing command and ask my exact approval before installing software, changing Windows/WSL settings, authenticating accounts, or enabling Focusa evaluation. Use only my identity, business information, goals, accounts, and credentials. Never request or import Joshua's private data, memory, clients, sessions, API keys, cookies, or system files.
+>
+> Continue through installation, onboarding, source-of-truth setup, skills, heartbeat, verification, Pi provider login, and one Focusa Workpoint checkpoint/resume proof. Stop only for actions that require me, licensing decisions, authentication, restart, or an unresolved failed check. Do not enable external messaging, deployment, production, spending, deletion, credentials-based automation, or autonomous work loops.
 
 ## Completion definition
 
-Setup is complete only when:
+Setup is complete only when all applicable items pass:
 
-1. the repository exists in a partner-owned local folder;
-2. Git and Claude Code are available;
-3. `setup-partner-jarvis.ps1` completes;
-4. `config/operator_profile.json` contains no `REQUIRED` placeholders;
-5. `scripts/verify-setup.ps1` reports `setup_ok: true`;
-6. Claude can restate the active goal and next action from `state/SESSION_STATE.md`;
-7. the operator confirms the first workflow and its approval boundary;
-8. no secrets or private Joshua/client data are present.
+1. Repository is cloned into a partner-owned folder.
+2. Source verifiers pass.
+3. WSL2 Ubuntu is installed and initialized.
+4. Node meets the pinned minimum.
+5. Pi matches the pinned version.
+6. Partner authenticates their own chosen provider.
+7. Partner profile and active goal contain no `REQUIRED` placeholders.
+8. Required state, policy, system map, and capability matrix are readable.
+9. Operator heartbeat reports ready.
+10. If Focusa is used, licensing is confirmed for intended use, daemon is healthy, extension/tools load, and a checkpoint/resume cycle succeeds.
+11. Pi starts from this repository and correctly hydrates partner context.
+12. One partner workflow is defined with trigger, source of truth, output, approval boundary, and success evidence.
+13. No secrets or Joshua-specific data appear in tracked files.
+14. External and autonomous authority remain disabled.
 
-## Instructions for Claude
+## Step 1 — Inspect and preview
 
-### 1. Inspect before acting
-
-- Confirm Windows and PowerShell are available.
-- Confirm the chosen install folder with the operator.
-- Check whether `git` and `claude` commands exist.
-- Do not install missing software until the operator explicitly approves that installation.
-
-### 2. Obtain the repository
-
-If Git exists:
+In Windows PowerShell:
 
 ```powershell
-git clone https://github.com/potentiavision/partner-jarvis-starter.git partner-jarvis
-cd partner-jarvis
+git clone https://github.com/potentiavision/partner-jarvis-starter.git
+cd partner-jarvis-starter
+python scripts\verify-source.py
+powershell -ExecutionPolicy Bypass -File .\setup-full-operator.ps1
 ```
 
-If Git is unavailable, ask the operator to approve installing Git or have them download the GitHub ZIP and extract it. Never request Joshua's GitHub credentials.
+If Git or Python is absent, explain official installation or GitHub ZIP alternatives and obtain approval before installing anything.
 
-### 3. Preview setup
+## Step 2 — Enable WSL2 Ubuntu
+
+After exact approval, run PowerShell as Administrator:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\setup-partner-jarvis.ps1 -DryRun
+powershell -ExecutionPolicy Bypass -File .\setup-full-operator.ps1 -Apply -InstallWsl
 ```
 
-Explain the result. Setup only creates repository-local profile, state, and report files.
+Restart Windows if requested. Launch Ubuntu once and let the partner choose their own Linux username/password. Never choose or record the password for them.
 
-### 4. Run onboarding
+## Step 3 — Install Pi base stack
 
-After operator approval:
+Preview again, then after approval:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\setup-full-operator.ps1 -Apply
+```
+
+This installs required WSL packages, Node, and pinned Pi. It does not authenticate providers or install Focusa.
+
+## Step 4 — Decide Focusa licensing
+
+Read `docs/FOCUSA_LICENSE_AND_SETUP.md`. The current runtime's evaluation warning does not permit commercial use. The partner must either:
+
+- use it only for valid evaluation;
+- obtain appropriate commercial rights; or
+- continue with Pi without Focusa.
+
+Only after that decision and explicit approval:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\setup-full-operator.ps1 -Apply -IncludeFocusaEvaluation
+```
+
+## Step 5 — Partner onboarding
+
+Run the original profile setup if needed:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\setup-partner-jarvis.ps1
 ```
 
-Ask the operator directly for their own name, business, role, long-term goal, current priority, and 30-day definition of done. Do not reuse Joshua's identity or business context.
+Collect only the partner's:
 
-### 5. Verify
+- name, business, and role
+- long-term goal and current priority
+- 30-day success definition
+- normal workflows and source systems
+- first workflow
+- explicit approval preferences
 
-```powershell
-powershell -ExecutionPolicy Bypass -File .\scripts\verify-setup.ps1
+Update `state/ACTIVE_GOAL.json` from its template using confirmed answers. Do not invent missing facts.
+
+## Step 6 — Provider authentication
+
+Start the operator from Ubuntu:
+
+```bash
+./scripts/start-operator.sh
 ```
 
-Read `state/reports/SETUP_REPORT.json`. If `setup_ok` is false, repair only the missing local file and rerun verification. If `onboarding_complete` is false, finish the profile questions.
+Inside Pi, use its `/login` flow for the partner's chosen provider. The partner enters credentials themselves. Do not put keys in repository files, prompts, logs, or screenshots.
 
-### 6. Establish the first workflow
+Claude Code may remain installed as a separate interface, but Pi is the primary harness for parity. Both should read repository instructions.
 
-Ask for one workflow only:
+## Step 7 — Prove hydration and continuity
 
-- What triggers it?
-- What source contains the truth?
-- What output should Claude prepare?
-- What must always require approval?
+Ask Pi to:
+
+1. verify project identity;
+2. read all required context files;
+3. restate partner identity, active goal, focus, blocker, and next action;
+4. create a Focusa Workpoint for the first workflow;
+5. capture one local verification result as evidence;
+6. checkpoint the Workpoint;
+7. restart/resume and correctly recover the exact next action.
+
+If Focusa is not installed, use `state/SESSION_STATE.md` continuity and mark Focusa proof pending.
+
+## Step 8 — Final verification
+
+From WSL:
+
+```bash
+python3 scripts/verify-source.py
+python3 scripts/verify-full-stack.py --source-only
+python3 scripts/initialize-state.py
+python3 scripts/operator_heartbeat.py
+python3 scripts/verify-full-stack.py
+```
+
+When Focusa is installed:
+
+```bash
+focusa status --json
+python3 scripts/verify-full-stack.py --require-focusa
+```
+
+Inspect `state/reports/FULL_STACK_VERIFY_latest.json` and `OPERATOR_HEARTBEAT_latest.md`. Repair failed checks; never hide or waive them.
+
+## Step 9 — Define the first workflow
+
+Ask:
+
+- What triggers this workflow?
+- Which source contains the truth?
+- What should the system prepare?
+- What must require approval?
 - What evidence proves success?
 
-Write the confirmed workflow to `docs/FIRST_WORKFLOW.md`. Keep execution draft-first.
-
-### 7. Prove continuity
-
-Update `state/SESSION_STATE.md`, restart Claude in this repository, and verify that Claude reads the file and correctly states:
-
-- active goal
-- current focus
-- blocker
-- exact next action
-
-Append the verified result to `state/ACTION_LOG.md`.
+Write the confirmed result to `docs/FIRST_WORKFLOW.md`. Keep it local and draft-first.
 
 ## Troubleshooting
 
-### PowerShell blocks script execution
-
-Use the process-scoped command shown above with `-ExecutionPolicy Bypass`. Do not weaken machine-wide execution policy.
-
-### Claude command is missing
-
-Open Anthropic's official Claude Code installation documentation. Explain the proposed install and ask permission before running it.
-
-### Git command is missing
-
-Use GitHub ZIP download or ask permission to install Git from the official Git website.
-
-### Verification says the profile is missing
-
-Rerun `setup-partner-jarvis.ps1`. Existing profiles are preserved.
-
-### Verification says onboarding is incomplete
-
-Open `config/operator_profile.json`, replace only `REQUIRED` values using answers from the partner, set `onboarding.completed` to true, and update `onboarding.updated_at`.
-
-### A requested capability needs email, credentials, publishing, money, deletion, or production
-
-Stop. Use the `safe-operator` skill, prepare a preview, and request exact approval. Do not silently broaden authority.
+- **PowerShell policy:** use process-scoped `-ExecutionPolicy Bypass`; do not weaken machine policy globally.
+- **WSL requires restart:** checkpoint the current step and resume after restart.
+- **Ubuntu path problems:** clone inside the WSL home directory if `/mnt/c` permissions or performance cause issues.
+- **Pi missing:** rerun `scripts/bootstrap-wsl.sh --apply` inside WSL.
+- **Focusa build fails:** preserve logs without secrets, run `focusa doctor` only if CLI exists, and continue Pi-only until repaired.
+- **Focusa commercial warning:** do not use it for business operations until appropriate rights are confirmed.
+- **Scope mismatch:** stop, verify repository root, and never trust cross-project state.
+- **External capability request:** use safe-operator skill and request exact approval; do not broaden authority silently.

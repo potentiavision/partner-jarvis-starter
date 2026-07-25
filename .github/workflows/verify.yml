@@ -15,18 +15,30 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python scripts/verify-source.py
+      - name: Public safety and source contracts
+        run: python scripts/verify-source.py
+      - name: Full-stack source contracts
+        run: python scripts/verify-full-stack.py --source-only
+      - name: Shell syntax
+        run: bash -n scripts/bootstrap-wsl.sh scripts/start-operator.sh
+      - name: Initialize blank state and heartbeat
+        run: |
+          python scripts/initialize-state.py
+          python scripts/operator_heartbeat.py
 
   windows-setup:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Dry run
+      - name: Legacy profile setup dry run
         shell: powershell
         run: .\setup-partner-jarvis.ps1 -DryRun
-      - name: Non-interactive setup
+      - name: Full operator setup preview
+        shell: powershell
+        run: .\setup-full-operator.ps1
+      - name: Non-interactive profile setup
         shell: powershell
         run: .\setup-partner-jarvis.ps1 -NonInteractive
-      - name: Verify generated setup
+      - name: Verify generated profile setup
         shell: powershell
         run: .\scripts\verify-setup.ps1

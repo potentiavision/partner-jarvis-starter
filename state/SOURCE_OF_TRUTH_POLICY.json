@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "authority_order": [
+    "current explicit operator instruction",
+    "partner-owned verified identity and active goal",
+    "canonical Focusa Workpoint",
+    "verified repository state and evidence",
+    "advisory trajectory and predictions",
+    "chat transcript tail"
+  ],
+  "rules": [
+    "Cross-project context is never execution authority.",
+    "Missing required context blocks generation, builds, and designs.",
+    "External actions require exact approval.",
+    "Secrets and credentials never enter tracked state.",
+    "Completion claims require verification evidence."
+  ]
+}

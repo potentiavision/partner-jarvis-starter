@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0",
+  "rails": [
+    {"id": "operator_harness", "canonical": ["pi", "AGENTS.md", "CLAUDE.md"]},
+    {"id": "cognitive_continuity", "canonical": ["focusa-daemon", "focusa", "focusa-pi-bridge"]},
+    {"id": "identity_and_goal", "canonical": ["config/operator_profile.json", "state/ACTIVE_GOAL.json"]},
+    {"id": "policy_and_approval", "canonical": ["state/SOURCE_OF_TRUTH_POLICY.json", ".claude/skills/safe-operator/SKILL.md"]},
+    {"id": "awareness_and_health", "canonical": ["scripts/operator_heartbeat.py", "scripts/verify-full-stack.py"]},
+    {"id": "workspace_bootstrap", "canonical": ["setup-full-operator.ps1", "scripts/bootstrap-wsl.sh", "scripts/start-operator.sh"]}
+  ],
+  "rule": "Extend a matching rail instead of creating a duplicate or disconnected system."
+}

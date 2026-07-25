@@ -1,4 +1,8 @@
 config/operator_profile.json
+state/ACTIVE_GOAL.json
+state/SESSION_STATE.md
+state/DECISIONS.md
+state/ACTION_LOG.md
 .env
 .env.*
 secrets/
@@ -7,5 +11,8 @@ credentials/
 *.key
 *.p12
 *.pfx
+__pycache__/
+*.py[cod]
 state/reports/*.json
+state/reports/*_latest.md
 !state/reports/.gitkeep

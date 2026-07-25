@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "status": "onboarding_required",
+  "goal_name": "REQUIRED",
+  "one_true_goal": "REQUIRED",
+  "current_focus": "Complete operator onboarding and prove one useful workflow",
+  "operator_loop": ["sense", "decide", "ask_or_act", "verify", "remember"],
+  "success_metric": "REQUIRED",
+  "guardrails": [
+    "manual approval before external actions",
+    "no credentials in repository state",
+    "minimal reversible changes first",
+    "verify before claiming completion"
+  ]
+}
